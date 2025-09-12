@@ -1,16 +1,4 @@
-function addBreak(number){
-	var mc = document.getElementById("modalContent");
-	if(number === undefined || isNaN(number)=== true) {
-		mc.appendChild(document.createElement('br'));
-	}
-	else {
-		for(n=0;n<number; n++){
-			mc.appendChild(document.createElement('br'));
-		}
-	}
-}
-
-function addBreakV2(configuration) {
+function addBreak(configuration) {
 	var mc = document.getElementById("modalContent");
 	if(configuration.number === undefined || isNaN(configuration.number)=== true) {
 		if(configuration.parentContainerId) {
