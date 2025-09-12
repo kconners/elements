@@ -1,0 +1,547 @@
+function addBreak(number){
+	var mc = document.getElementById("modalContent");
+	if(number === undefined || isNaN(number)=== true) {
+		mc.appendChild(document.createElement('br'));
+	}
+	else {
+		for(n=0;n<number; n++){
+			mc.appendChild(document.createElement('br'));
+		}
+	}
+}
+
+function addBreakV2(configuration) {
+	var mc = document.getElementById("modalContent");
+	if(configuration.number === undefined || isNaN(configuration.number)=== true) {
+		if(configuration.parentContainerId) {
+			var children = mc.getElementsByTagName('div');
+
+			for(var i = 0; i< children.length; i++) {
+				if(children[i].getAttribute('id') == configuration.parentContainerId)
+				{
+					children[i].appendChild(document.createElement('br'));
+				}
+			}
+		}
+		else {
+			mc.appendChild(document.createElement('br'));
+		}
+
+	}
+	else {
+		for (n=0; n< configuration.number; n++) {
+			if (configuration.parentContainerId) {
+				var children = mc.getElementsByTagName('div');
+
+				for(var i = 0; i< children.length; i++) {
+					if(children[i].getAttribute('id') == configuration.parentContainerId)
+					{
+						children[i].appendChild(document.createElement('br'));
+					}
+				}
+			}
+			else {
+				mc.appendChild(document.createElement('br'));
+			}
+		}
+	}
+}
+
+function addButton(label, className ,command, buttonProperties) {
+	var mc = document.getElementById("modalContent");
+	const Button = document.createElement("button");
+	Button.type = 'button';
+
+	Button.innerHTML = label;
+	Button.className = className;
+	if(command) {
+		Button.addEventListener("click", command, false);
+	}
+	if(buttonProperties) {
+		buttonProperties.forEach(element => {
+			Button[element.name] = element.value
+		});
+	}
+
+	mc.appendChild(Button);
+	mc.appendChild(document.createElement('br'));
+}
+
+function addButtonV2(configuration) {
+	var mc = document.getElementById("modalContent");
+	const Button = document.createElement("button");
+	Button.type = 'button';
+
+	Button.innerHTML = configuration.label;
+	Button.className = configuration.className;
+	Button.addEventListener("click", configuration.command, false);
+	if(configuration.command) {
+		Button.addEventListener("click", configuration.command, false)
+	}
+	if (configuration.buttonProperties) {
+		configuration.buttonProperties.forEach(element => {
+			Button[element.name] = element.value
+		});
+	}
+	
+	if(configuration.parentContainerId)	{
+		var children = mc.getElementsByTagName('div');
+
+		for(var i = 0; i < children.length; i++) {
+			if(children[i].getAttribute('id') == configuration.parentContainerId)
+			{
+				children[i].appendChild(Button)
+			}
+		}
+	}
+	else {
+		mc.appendChild(Button);
+	}
+
+	mc.appendChild(document.createElement('br'));
+}
+
+function addCheckBoxV2(configuration) {
+	var mc = document.getElementById("modalContent")
+	var nameLabel = document.createElement('label');
+	nameLabel.innerHTML = configuration.label;
+
+	const cbID = `cb_${configuration.label.replace(/ /g, '')}`.toLowerCase()
+
+	const checkBox = document.createElement("input");
+	checkBox.type = 'checkbox';
+	checkBox.id = cbID;
+
+
+
+	if(configuration.parentContainerId)	{
+		var children = mc.getElementsByTagName('div');
+
+		for(var i = 0; i < children.length; i++) {
+			if(children[i].getAttribute('id') == configuration.parentContainerId)
+			{
+				children[i].appendChild(nameLabel)
+				children[i].appendChild(checkBox)
+				children[i].appendChild(document.createElement('br'));
+			}
+		}
+	}
+	else {
+		mc.appendChild(nameLabel)
+		mc.appendChild(checkBox)
+		mc.appendChild(document.createElement('br'));
+	}
+
+	if(configuration.checked) {
+		document.getElementById(cbID).checked = configuration.checked;
+	}
+}
+
+function addDiv(configuration) {
+	var mc = document.getElementById("modalContent")
+	var newDiv = document.createElement('div');
+	newDiv.id = `div_${configuration.label.replace(/ /g, '')}`.toLowerCase()
+
+	if(configuration.style) {
+		newDiv.setAttribute("style", configuration.style)
+	}
+
+	if(configuration.parentContainerId)	{
+		var children = mc.getElementsByTagName('div');
+
+		for(var i = 0; i < children.length; i++) {
+			if(children[i].getAttribute('id') == configuration.parentContainerId)
+			{
+				children[i].appendChild(newDiv)
+			}
+		}
+	}
+	else {
+		mc.appendChild(newDiv)
+	}
+
+
+	if(configuration.divProperties) {
+		configuration.divProperties.forEach(element => {
+			newDiv.setAttribute(element.name, element.value);
+		})
+
+	}
+
+	if(configuration.class) {
+		newDiv.setAttribute("class", configuration.class)
+	}
+}
+
+function addHiddenValue(configuration) {
+	var mc = document.getElementById("modalContent");
+	const para = document.createElement("h2");
+	para.style = "display:none"
+	para.id = `hv_${configuration.label.replace(/ /g, '')}`.toLowerCase();
+
+	const text = document.createTextNode(configuration.value)
+	para.appendChild(text)
+
+	if(configuration.parentContainerId)	{
+		var children = mc.getElementsByTagName('div');
+
+		for(var i = 0; i < children.length; i++) {
+			if(children[i].getAttribute('id') == configuration.parentContainerId) {
+				children[i].appendChild(para)
+			}
+		}
+	}
+	else {
+		mc.appendChild(para)
+		mc.appendChild(document.createElement('br'))
+	}
+	
+}
+
+function addLabel(configuration) {
+	var mc = document.getElementById("modalContent");
+	const nameLabel = document.createElement("label");
+	nameLabel.innerHTML = configuration.label;
+	nameLabel.style = configuration.style;
+	
+
+	if(configuration.parentContainerId)	{
+		var children = mc.getElementsByTagName('div');
+
+		for(var i = 0; i < children.length; i++) {
+			if(children[i].getAttribute('id') == configuration.parentContainerId) {
+				children[i].appendChild(nameLabel)
+			}
+		}
+	}
+	else {
+		mc.appendChild(nameLabel)
+		mc.appendChild(document.createElement('br'))
+	}
+}
+
+function addSelectBox(labelForText, dataCollection, idProperty, displayProperty) {
+	var mc = document.getElementById("modalContent");
+	var nameLabel = document.createElement("label");
+	nameLabel.innerHTML = labelForText;
+
+	const nameSelect = document.createElement("select");
+	nameSelect.id = `dd_${labelForText.replace(/ /g, '')}`;
+
+	mc.appendChild(nameLabel);
+	mc.appendChild(nameSelect);
+
+	for (var i = 0; i<dataCollection.length; i++){
+		var option = document.createElement("option");
+		option.value = dataCollection[i][idProperty];
+		option.text = dataCollection[i][displayProperty]
+		nameSelect.appendChild(option);
+	};
+
+
+}
+
+function addSelectBoxV2(configuration) {
+	var mc = document.getElementById("modalContent");
+	const ddID = `dd_${configuration.labelForText.replace(/ /g, '')}`.toLowerCase();
+	const nameLabel = document.createElement("label");
+	nameLabel.innerHTML = configuration.labelForText;
+
+	const select = document.createElement("select");
+	select.id = ddID;
+
+	if(configuration.parentContainerId) {
+		var children = mc.getElementsByTagName('div');
+
+		for (var i=0; i<children.length;i++){
+			if(children[i].getAttribute('id') == configuration.parentContainerId) {
+				if(configuration.show_label === true) {
+					children[i].appendChild(nameLabel)
+				}
+				children[i].appendChild(select)
+				children[i].appendChild(document.createElement('br'))
+			}
+		}
+	}
+	else {
+		if(configuration.show_label === true) {
+			mc.appendChild(nameLabel)
+		}
+		mc.appendChild(select)
+		mc.appendChild(document.createElement('br'))
+	}
+
+	for (var i = 0; i<configuration.dataCollection.length; i++){
+		var option = document.createElement("option");
+		option.value = configuration.dataCollection[i][configuration.idProperty];
+		option.text = configuration.dataCollection[i][configuration.displayProperty]
+		select.appendChild(option);
+	};
+
+	if(configuration.selectedValue && configuration.selectedValue.length >= 1) {
+		document.getElementById(ddID).value = configuration.selectedValue;
+	}
+	else {
+		document.getElementById(ddID).selectedIndex = -1;
+	}
+
+	if(configuration.onChangeCommit) {
+		document.getElementById(ddID).addEventListener("change", configuration.onChangeCommit, false)
+		configuration.onChangeCommit();
+	}
+
+	if(configuration.style) {
+		select.setAttribute("style", configuration.style)
+	}
+	if(configuration.class) {
+		select.setAttribute("class", configuration.class)
+	}
+}
+
+function addTableV2(configuration) {
+	var mc = document.getElementById("modalContent")
+	let data = configuration.data;
+	let tableRecords = configuration.tableRecords.replace(/ /g, '').toLowerCase();
+	let columns = configuration.columns;
+	
+	var c, r;
+	const DivOfTable = document.createElement('div');
+	DivOfTable.style = "height:300px;overflow:auto;"
+
+
+	const Table = document.createElement('table');
+	Table.id = `table_${tableRecords}`
+	Table.style = "width: 100%; border: 2px solid black;"
+
+	const Header = document.createElement('thead')
+	Table.appendChild(Header)
+	const Body = document.createElement('tbody')
+	Table.appendChild(Body)
+	if(columns.length != undefined && columns.length >= 1) {
+		for (var i = 0; i < columns.length; i++) {
+			if(columns[i]["hidden"] == false) {
+				Header.appendChild(document.createElement("th")).
+				appendChild(document.createTextNode(columns[i]["label"]));
+			}
+		}
+
+	var tableBody = Table.getElementsByTagName('tbody')[0];
+	for (var row = 0; row < data.length; row++) {
+
+		var rowNum = tableBody.rows.length;
+		var newRow = tableBody.insertRow(rowNum);
+		newRow.setAttribute("class", "table_row_"+ isOdd(rowNum));
+
+		for (var c= 0; c < columns.length; c++) {
+			var newCell1 = newRow.insertCell(c);
+			if(columns[c]["type"] == "text") {
+				var text = document.createTextNode(data[row][columns[c]["value"]]);
+				newCell1.appendChild(text);
+			}
+			else if(columns[c]["type"] == "textInput") {
+				var textBox = document.createElement("input");
+				textBox.type = 'text';
+				textBox.value = data[row][columns[c]["value"]]
+				newCell1.appendChild(textBox)
+			}
+			else if(columns[c]["type"] == "textArea") {
+				const textArea = document.createElement("textarea");
+				textArea.type = 'TextArea';
+				textArea.rows = "4"
+				textArea.cols = "50"
+				textArea.value = data[row][columns[c]["value"]]
+
+				newCell1.appendChild(textArea)
+			}
+			else if(columns[c]["type"] == "image") {
+				
+				if (data[row][columns[c]["value"]].length >= 5) {
+
+					var image = document.createElement("img");
+					image.src = `data:image/jpeg;base64, ${data[row][columns[c]["value"]]}`
+
+					if([columns[c]["height"]] && [columns[c]["width"]]) {
+						image.style = `height: ${[columns[c]["height"]]}; width: ${columns[c]["width"]}`
+					}
+					else if([columns[c]["height"]]) {
+						image.style = `height: ${[columns[c]["height"]]};`
+					}
+					else if([columns[c]["width"]]) {
+						image.style = `width: ${columns[c]["width"]};`
+					}
+
+					newCell1.appendChild(image);
+				}
+			}
+			else if(columns[c]["type"] == "select") {
+				const nameSelect = document.createElement("select");
+				newCell1.appendChild(nameSelect);
+
+				var dataCollection = columns[c]["options"];
+				var idProperty = columns[c]["idProperty"];
+				var displayProperty = columns[c]["displayProperty"];
+				for (var i = 0; i< dataCollection.length; i++) {
+					var option = document.createElement("option");
+					option.value = dataCollection[i][idProperty];
+					option.text = dataCollection[i][displayProperty];
+					nameSelect.appendChild(option)
+				};
+
+				nameSelect.value = data[row][columns[c]["value"]];
+
+				if(columns[c]["disabled"] === true) {
+					nameSelect.setAttribute("disabled", true);
+				}
+			}
+
+			else if(columns[c]["type"] == "hidden") {
+				var textBox = document.createElement("input");
+				textBox.type = 'text';
+				textBox.value = data[row][columns[c]["value"]]
+				newCell1.appendChild(textBox)
+				newCell1.setAttribute("style", "display:none")
+			}
+
+			else if(columns[c]["type"] == "options") {
+				for (var i = 0; i< columns[c].optionsLinks.length; i++) {
+					var ancor = document.createElement("a")
+					if (columns[c].optionsLinks[i].value){
+						let desiredValue = columns[c].optionsLinks[i].value
+						ancor.setAttribute('href', `${columns[c].optionsLinks[i].link}('${data[row][desiredValue]}')`);
+					}
+					else {
+						ancor.setAttribute('href', `${columns[c].optionsLinks[i].link}`);
+					}
+					ancor.innerText = columns[c].optionsLinks[i].label;
+					newCell1.appendChild(ancor);
+				};
+
+			}
+
+		}
+	}
+}
+
+	DivOfTable.appendChild(Table);
+
+	if(configuration.parentContainerId) {
+		var children = mc.getElementsByTagName('div');
+
+		for(var i = 0; i<children.length; i++) {
+			if(children[i].getAttribute('id') == configuration.parentContainerId) {
+				children[i].appendChild(DivOfTable);
+			}
+		}
+	}
+	else {
+		mc.appendChild(DivOfTable);
+	}
+}
+
+function addTextAreaV2(configuration) {
+	var mc = document.getElementById("modalContent");
+	var nameLabel = document.createElement("label");
+	nameLabel.innerHTML = configuration.label;
+
+	let id = `ta_${configuration.label.replace(/ /g, '')}`.toLowerCase();
+
+	const TextArea = document.createElement("input");
+	TextArea.type = 'TestArea';
+	TextArea.id = id;
+
+	if(!configuration.rows){
+		TextArea.rows = "4"
+	}
+	else {
+		TextArea.rows = configuration.rows
+	}
+
+	if(!configuration.cols){
+		TextArea.cols = "50"
+	}
+	else {
+		TextArea.cols = configuration.cols
+	}
+
+	if(configuration.parentContainerId)	{
+		var children = mc.getElementsByTagName('div');
+
+		for(var i = 0; i < children.length; i++) {
+			if(children[i].getAttribute('id') == configuration.parentContainerId) {
+				children[i].appendChild(nameLabel);
+				children[i].appendChild(document.createElement('br'));
+				children[i].appendChild(TextArea);
+				children[i].appendChild(document.createElement('br'));
+			}
+		}
+	}
+	else {
+		mc.appendChild(nameLabel);
+		mc.appendChild(document.createElement('br'));
+		mc.appendChild(TextArea);
+		mc.appendChild(document.createElement('br'));
+	}
+
+	mc.appendChild(nameLabel);
+	mc.appendChild(document.createElement('br'));
+	mc.appendChild(TextArea);
+	mc.appendChild(document.createElement('br'));
+
+	if(configuration.value && configuration.value.length >= 0) {
+		document.getElementById(id).value = configuration.value;
+	}
+}
+
+function addOnCloseAction(action)	
+{
+	closeButton = document.getElementById("modal_close").onclick = action;
+}
+
+function addTextBoxV2(configuration) {
+	var mc = document.getElementById("modalContent");
+
+	const nameLabel = document.createElement("label");
+	nameLabel.innerHTML = configuration.label;
+
+	const tbID = `tb_${configuration.label.replace(/ /g, '')}`.toLowerCase()
+
+	const nameTextBox = document.createElement("input");
+	nameTextBox.type = 'text';
+	nameTextBox.id = tbID;
+
+	if (configuration.style) {
+		nameTextBox.style = configuration.style;
+	}
+
+	if(configuration.parentContainerId)	{
+		var children = mc.getElementsByTagName('div');
+
+		for(var i = 0; i < children.length; i++) {
+			if(children[i].getAttribute('id') == configuration.parentContainerId) {
+				if(configuration.show_label === undefined || configuration.show_label === true) {
+					children[i].appendChild(nameLabel)
+					children[i].appendChild(document.createElement("br"))
+				}
+				children[i].appendChild(nameTextBox)
+			}
+		}
+	}
+	else {
+		if(configuration.show_label === undefined || configuration.show_label === true) {
+			mc.appendChild(nameLabel)
+			mc.appendChild(document.createElement("br"))
+		}
+		mc.appendChild(nameTextBox)
+	}
+	if(configuration.value) {
+		console.log(tbID)
+		document.getElementById(tbID).value = configuration.value;
+	}
+	if(configuration.focusOn === true) {
+		setTimeout(function() {
+			document.getElementById(tbID).focus();
+		}, 0);
+
+		document.getElementById(tbID).focus;
+	}
+}
