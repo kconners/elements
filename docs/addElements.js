@@ -57,12 +57,12 @@ function addButton(label, className ,command, buttonProperties) {
 
 function addButtonV2(configuration) {
 	var mc = document.getElementById("modalContent");
+    const iD = `btn_${configuration.label.replace(/ /g, '')}`.toLowerCase()
 	const Button = document.createElement("button");
 	Button.type = 'button';
-
+    Button.id = iD;
 	Button.innerHTML = configuration.label;
 	Button.className = configuration.className;
-	Button.addEventListener("click", configuration.command, false);
 	if(configuration.command) {
 		Button.addEventListener("click", configuration.command, false)
 	}
@@ -86,6 +86,10 @@ function addButtonV2(configuration) {
 		mc.appendChild(Button);
 	}
 
+	if (configuration.style) {
+		Button.style = configuration.style;
+	}
+
 	mc.appendChild(document.createElement('br'));
 }
 
@@ -99,8 +103,6 @@ function addCheckBoxV2(configuration) {
 	const checkBox = document.createElement("input");
 	checkBox.type = 'checkbox';
 	checkBox.id = cbID;
-
-
 
 	if(configuration.parentContainerId)	{
 		var children = mc.getElementsByTagName('div');
@@ -122,6 +124,66 @@ function addCheckBoxV2(configuration) {
 
 	if(configuration.checked) {
 		document.getElementById(cbID).checked = configuration.checked;
+	}
+
+	if(configuration.labelStyle) {
+		nameLabel.setAttribute("style", configuration.labelStyle)
+	}
+
+	if(configuration.checkBoxStyle) {
+		nameLabel.setAttribute("style", configuration.checkBoxStyle)
+	}
+
+}
+
+function addDatePicker(configuration) {
+    var mc = document.getElementById("modalContent")
+
+    const nameLabel = document.createElement("label");
+	nameLabel.innerHTML = configuration.label;
+
+	const dpID = `tb_${configuration.label.replace(/ /g, '')}`.toLowerCase()
+
+	const nameDatePicker = document.createElement("input");
+	nameDatePicker.type = 'date';
+	nameDatePicker.id = dpID;
+
+	if (configuration.style) {
+		nameDatePicker.style = configuration.style;
+	}
+
+	if(configuration.parentContainerId)	{
+		var children = mc.getElementsByTagName('div');
+
+		for(var i = 0; i < children.length; i++) {
+			if(children[i].getAttribute('id') == configuration.parentContainerId) {
+				if(configuration.show_label === undefined || configuration.show_label === true) {
+					children[i].appendChild(nameLabel)
+					children[i].appendChild(document.createElement("br"))
+				}
+				children[i].appendChild(nameDatePicker)
+				children[i].appendChild(document.createElement("br"))
+			}
+		}
+	}
+	else {
+		if(configuration.show_label === undefined || configuration.show_label === true) {
+			mc.appendChild(nameLabel)
+			mc.appendChild(document.createElement("br"))
+		}
+		mc.appendChild(nameDatePicker)
+		mc.appendChild(document.createElement("br"))
+	}
+	if(configuration.value) {
+		console.log(tbID)
+		document.getElementById(tbID).value = configuration.value;
+	}
+	if(configuration.focusOn === true) {
+		setTimeout(function() {
+			document.getElementById(tbID).focus();
+		}, 0);
+
+		document.getElementById(tbID).focus;
 	}
 }
 
@@ -204,6 +266,55 @@ function addLabel(configuration) {
 	}
 	else {
 		mc.appendChild(nameLabel)
+		mc.appendChild(document.createElement('br'))
+	}
+}
+
+function addRadioButtons(configuration) {
+    var mc = document.getElementById("modalContent");
+
+    var newDiv = document.createElement('div');
+	newDiv.id = `div_${configuration.label.replace(/ /g, '')}`.toLowerCase()
+
+    if(configuration.show_label === true) {
+	    const buttonGroupLabel = document.createElement("label");
+	    buttonGroupLabel.innerHTML = configuration.label;
+	    buttonGroupLabel.style = configuration.style;
+        newDiv.appendChild(buttonGroupLabel)
+    }
+
+    if(configuration.options) {
+        configuration.options.forEach((element, index) => {
+             const radioInput = document.createElement('input');
+            radioInput.type = 'radio';
+            radioInput.name = `${configuration.label.replace(/ /g, '')}Selection`; // Group name
+            radioInput.value = element.value;
+            radioInput.id = `rb_${configuration.label.replace(/ /g, '')}-${index}`;
+
+            const radioLabel = document.createElement('label');
+            radioLabel.htmlFor = `rb_${configuration.label.replace(/ /g, '')}-${index}`;
+            radioLabel.textContent = element.label;
+
+            newDiv.appendChild(radioInput);
+            newDiv.appendChild(radioLabel);
+
+            if(element.selected) { radioInput.checked = element.selected }
+        });
+    }
+
+	
+
+	if(configuration.parentContainerId)	{
+		var children = mc.getElementsByTagName('div');
+
+		for(var i = 0; i < children.length; i++) {
+			if(children[i].getAttribute('id') == configuration.parentContainerId) {
+				children[i].appendChild(newDiv)
+			}
+		}
+	}
+	else {
+		mc.appendChild(newDiv)
 		mc.appendChild(document.createElement('br'))
 	}
 }
@@ -291,7 +402,9 @@ function addTableV2(configuration) {
 	let data = configuration.data;
 	let tableRecords = configuration.tableRecords.replace(/ /g, '').toLowerCase();
 	let columns = configuration.columns;
-	
+	let useDisplayPreferences = configuration.useDisplayPreferences
+	let screenName = configuration.screenName
+
 	var c, r;
 	const DivOfTable = document.createElement('div');
 	DivOfTable.style = "height:300px;overflow:auto;"
@@ -314,6 +427,7 @@ function addTableV2(configuration) {
 		}
 
 	var tableBody = Table.getElementsByTagName('tbody')[0];
+    if(data && data.length) {
 	for (var row = 0; row < data.length; row++) {
 
 		var rowNum = tableBody.rows.length;
@@ -330,6 +444,20 @@ function addTableV2(configuration) {
 				var textBox = document.createElement("input");
 				textBox.type = 'text';
 				textBox.value = data[row][columns[c]["value"]]
+				newCell1.appendChild(textBox)
+			}
+            else if(columns[c]["type"] == "datePicker") {
+				var textBox = document.createElement("input");
+					textBox.type = 'date';
+                
+				try{
+					const date = new Date(data[row][columns[c]["value"]]);
+                	const formatted = date.toISOString().split('T')[0];
+					textBox.value = formatted
+				}
+				catch {
+					
+				}
 				newCell1.appendChild(textBox)
 			}
 			else if(columns[c]["type"] == "textArea") {
@@ -407,6 +535,7 @@ function addTableV2(configuration) {
 			}
 
 		}
+    }
 	}
 }
 
@@ -522,7 +651,6 @@ function addTextBoxV2(configuration) {
 		mc.appendChild(nameTextBox)
 	}
 	if(configuration.value) {
-		console.log(tbID)
 		document.getElementById(tbID).value = configuration.value;
 	}
 	if(configuration.focusOn === true) {
