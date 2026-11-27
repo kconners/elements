@@ -224,7 +224,7 @@ function addDiv(configuration) {
 }
 
 function addHiddenValue(configuration) {
-	var mc = document.getElementById("modalContent");
+	var mc = document.getElementById("popout");
 	const para = document.createElement("h2");
 	para.style = "display:none"
 	para.id = `hv_${configuration.label.replace(/ /g, '')}`.toLowerCase();
