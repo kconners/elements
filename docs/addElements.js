@@ -223,6 +223,31 @@ function addDiv(configuration) {
 	}
 }
 
+function addFilePicker(configuration) {
+	let id = `fp_${configuration.label.replace(/ /g, '')}`.toLowerCase();
+
+	var mc = document.getElementById("modalContent");
+	const picker = document.createElement("input");
+	picker.type = 'file';
+	picker.id = id;
+	picker.addEventListener("change", configuration.listener);
+
+	if(configuration.parentContainerId) {
+		var children = mc.getElementsByTagName('div');// any tag could be used here..
+
+		for(var i = 0; i< children.length;i++)
+		{
+		  if (children[i].getAttribute('id') == configuration.parentContainerId) // any attribute could be used here
+		  {
+			children[i].appendChild(picker)
+		  }
+		}
+	}
+	else {
+		mc.appendChild(picker)
+	}
+}
+
 function addHiddenValue(configuration) {
 	var mc = document.getElementById("modalContent");
 	const para = document.createElement("h2");
