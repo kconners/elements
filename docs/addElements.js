@@ -609,6 +609,56 @@ function addTextAreaV2(configuration) {
 	}
 }
 
+function addTypeAheadBox(configuration) {
+	var mc = document.getElementById("modalContent");
+	let id = `tb_${configuration.label.replace(/ /g, '')}`.toLowerCase();
+	
+	var nameLabel = document.createElement("label");
+	nameLabel.innerHTML = configuration.label;
+
+	var listOfValues = document.createElement("datalist")
+	listOfValues.id = `dl_${configuration.label.replace(/ /g, '')}`.toLowerCase();
+
+	const nameTextBox = document.createElement("input");
+	nameTextBox.style = "width:100%; background-color:white"
+	nameTextBox.setAttribute('list', `dl_${configuration.label.replace(/ /g, '')}`.toLowerCase()),
+	nameTextBox.id = id;
+
+	if(configuration.parentContainerId) {
+		var children = mc.getElementsByTagName('div');// any tag could be used here..
+
+		for(var i = 0; i< children.length;i++)
+		{
+		  if (children[i].getAttribute('id') == configuration.parentContainerId) // any attribute could be used here
+		  {
+			children[i].appendChild(nameLabel);
+			children[i].appendChild(document.createElement('br'));	
+			children[i].appendChild(nameTextBox);
+			children[i].appendChild(document.createElement('br'));		
+		  }
+		}
+	}
+	else {
+		mc.appendChild(nameLabel);
+		mc.appendChild(document.createElement('br'));	
+		mc.appendChild(nameTextBox);
+		mc.appendChild(document.createElement('br'));
+	}
+
+	for (var i = 0; i<configuration.dataCollection.length; i++){
+		var option = document.createElement("option");
+		option.value = configuration.dataCollection[i][configuration.displayProperty];
+		listOfValues.appendChild(option);
+	};
+
+	if(configuration.value && configuration.value.length >= 0) {
+		document.getElementById(id).value = configuration.value;
+	}
+
+	mc.appendChild(listOfValues)
+
+}
+
 function addOnCloseAction(action)	
 {
 	closeButton = document.getElementById("modal_close").onclick = action;
