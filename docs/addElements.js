@@ -296,52 +296,109 @@ function addLabel(configuration) {
 }
 
 function addRadioButtons(configuration) {
-    var mc = document.getElementById("modalContent");
-
-    var newDiv = document.createElement('div');
-	newDiv.id = `div_${configuration.label.replace(/ /g, '')}`.toLowerCase()
-
-    if(configuration.show_label === true) {
-	    const buttonGroupLabel = document.createElement("label");
-	    buttonGroupLabel.innerHTML = configuration.label;
-	    buttonGroupLabel.style = configuration.style;
-        newDiv.appendChild(buttonGroupLabel)
+    const mc = document.getElementById("modalContent");
+    const newDiv = document.createElement('div');
+    newDiv.id =
+        `div_${configuration.label.replace(/ /g, '')}`.toLowerCase();
+    // Main Label
+    if (configuration.show_label === true) {
+        const labelDiv = document.createElement('div');
+        labelDiv.innerHTML = configuration.label;
+        if (configuration.style) {
+            labelDiv.style = configuration.style;
+        }
+        newDiv.appendChild(labelDiv);
     }
-
-    if(configuration.options) {
+    // Options
+    if (configuration.options) {
         configuration.options.forEach((element, index) => {
-             const radioInput = document.createElement('input');
+            // Row Container
+            const rowDiv = document.createElement('div');
+            rowDiv.style.display = "flex";
+            rowDiv.style.alignItems = "center";
+            rowDiv.style.gap = "8px";
+            rowDiv.style.marginBottom = "10px";
+            // Radio
+            const radioInput = document.createElement('input');
             radioInput.type = 'radio';
-            radioInput.name = `${configuration.label.replace(/ /g, '')}Selection`; // Group name
-            radioInput.value = element.value;
-            radioInput.id = `rb_${configuration.label.replace(/ /g, '')}-${index}`;
+            radioInput.name =
+                `${configuration.label.replace(/ /g, '')}Selection`;
+            radioInput.value = element.value || element.label;
+            radioInput.id =
+                `rb_${configuration.label.replace(/ /g, '')}-${index}`;
 
+            if (element.selected) {
+                radioInput.checked = true;
+            }
+            // Radio Label
             const radioLabel = document.createElement('label');
-            radioLabel.htmlFor = `rb_${configuration.label.replace(/ /g, '')}-${index}`;
             radioLabel.textContent = element.label;
-
-            newDiv.appendChild(radioInput);
-            newDiv.appendChild(radioLabel);
-
-            if(element.selected) { radioInput.checked = element.selected }
+            radioLabel.htmlFor = radioInput.id;
+            rowDiv.appendChild(radioInput);
+            rowDiv.appendChild(radioLabel);
+            // Dynamic Controls
+            if (element.controls) {
+                element.controls.forEach((control, controlIndex) => {
+                    let controlElement;
+                    switch (control.type.toLowerCase()) {
+                        // TEXTBOX
+                        case "textbox":
+                            controlElement = document.createElement('input');
+                            controlElement.type = 'text';
+                            controlElement.placeholder = control.placeholder || "";
+							controlElement.value = control.value || "";
+                            controlElement.style = "width:200px; height:19px; margin-left:15px";
+                            break;
+                        // SELECT
+                        case "select":
+                            controlElement =
+                                document.createElement('select');
+                            if (control.options) {
+                                control.options.forEach(optionValue => {
+                                    const option = document.createElement('option');
+                                    option.value = optionValue;
+                                    option.textContent = optionValue;
+                                    controlElement.appendChild(option);
+                                });
+                            }
+							controlElement.value = control.value;
+                            break;
+                        default:
+                            console.warn(
+                                `Unknown control type: ${control.type}`
+                            );
+                            return;
+                    }
+                    // Shared attributes
+                    controlElement.id =
+                        `ctrl_${configuration.label.replace(/ /g, '')}_${index}_${controlIndex}`;
+                    rowDiv.appendChild(controlElement);
+                });
+            }
+            // Horizontal Display
+            if (
+                configuration.displayStyle &&
+                configuration.displayStyle.toLowerCase() !== "vertical"
+            ) {
+                rowDiv.style.display = "inline-flex";
+                rowDiv.style.marginRight = "20px";
+            }
+            newDiv.appendChild(rowDiv);
         });
     }
-
-	
-
-	if(configuration.parentContainerId)	{
-		var children = mc.getElementsByTagName('div');
-
-		for(var i = 0; i < children.length; i++) {
-			if(children[i].getAttribute('id') == configuration.parentContainerId) {
-				children[i].appendChild(newDiv)
-			}
-		}
-	}
-	else {
-		mc.appendChild(newDiv)
-		mc.appendChild(document.createElement('br'))
-	}
+    // Parent Container
+    if (configuration.parentContainerId) {
+        const children = mc.getElementsByTagName('div');
+        for (let i = 0; i < children.length; i++) {
+            if ( children[i].getAttribute('id') === configuration.parentContainerId) {
+                children[i].appendChild(newDiv);
+            }
+        }
+    }
+    else {
+        mc.appendChild(newDiv);
+        mc.appendChild(document.createElement('br'));
+    }
 }
 
 function addSelectBox(labelForText, dataCollection, idProperty, displayProperty) {
